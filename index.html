@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Resume Builder</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f7fb;
+margin:0;
+padding:0;
+}
+
+header{
+background:#0b3d91;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#0b3d91;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#082c6c;
+}
+
+.section{
+margin-top:25px;
+}
+
+#resume{
+display:none;
+background:white;
+padding:40px;
+margin-top:20px;
+}
+
+#resume h1{
+margin-bottom:5px;
+}
+
+#resume h3{
+border-bottom:2px solid #ddd;
+padding-bottom:5px;
+}
+
+.print{
+margin-top:20px;
+}
+
+@media print{
+
+body *{
+visibility:hidden;
+}
+
+#resume, #resume *{
+visibility:visible;
+}
+
+#resume{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Smart Resume Builder
+</header>
+
+<div class="container">
+
+<h2>Fill Your Details</h2>
+
+<div class="section">
+<h3>Personal Details</h3>
+<input id="name" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number">
+<input id="email" placeholder="Email">
+<input id="linkedin" placeholder="LinkedIn">
+<input id="github" placeholder="GitHub">
+</div>
+
+<div class="section">
+<h3>Career Objective</h3>
+<textarea id="objective"></textarea>
+</div>
+
+<div class="section">
+<h3>Education</h3>
+<input id="degree" placeholder="Degree">
+<input id="college" placeholder="College">
+<input id="year" placeholder="Year">
+<input id="cgpa" placeholder="CGPA">
+</div>
+
+<div class="section">
+<h3>Technical Skills</h3>
+<textarea id="skills"></textarea>
+</div>
+
+<div class="section">
+<h3>Projects</h3>
+<textarea id="projects"></textarea>
+</div>
+
+<div class="section">
+<h3>Internship / Experience</h3>
+<textarea id="experience"></textarea>
+</div>
+
+<div class="section">
+<h3>Certifications</h3>
+<textarea id="certifications"></textarea>
+</div>
+
+<div class="section">
+<h3>Achievements</h3>
+<textarea id="achievements"></textarea>
+</div>
+
+<div class="section">
+<h3>Hobbies</h3>
+<textarea id="hobbies"></textarea>
+</div>
+
+<button onclick="generateResume()">Generate Resume</button>
+
+<div id="resume">
+
+<h1 id="rname"></h1>
+<p id="rcontact"></p>
+
+<h3>Career Objective</h3>
+<p id="robjective"></p>
+
+<h3>Education</h3>
+<p id="reducation"></p>
+
+<h3>Technical Skills</h3>
+<p id="rskills"></p>
+
+<h3>Projects</h3>
+<p id="rprojects"></p>
+
+<h3>Internship / Experience</h3>
+<p id="rexperience"></p>
+
+<h3>Certifications</h3>
+<p id="rcertifications"></p>
+
+<h3>Achievements</h3>
+<p id="rachievements"></p>
+
+<h3>Hobbies</h3>
+<p id="rhobbies"></p>
+
+<div class="print">
+<button onclick="window.print()">Print / Save as PDF</button>
+<button onclick="location.reload()">Edit Again</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateResume(){
+
+document.getElementById("resume").style.display="block";
+
+document.getElementById("rname").innerText =
+document.getElementById("name").value;
+
+document.getElementById("rcontact").innerText =
+document.getElementById("phone").value + " | " +
+document.getElementById("email").value + " | " +
+document.getElementById("linkedin").value + " | " +
+document.getElementById("github").value;
+
+document.getElementById("robjective").innerText =
+document.getElementById("objective").value;
+
+document.getElementById("reducation").innerText =
+document.getElementById("degree").value + " - " +
+document.getElementById("college").value +
+" (" + document.getElementById("year").value + ")" +
+" | CGPA: " + document.getElementById("cgpa").value;
+
+document.getElementById("rskills").innerText =
+document.getElementById("skills").value;
+
+document.getElementById("rprojects").innerText =
+document.getElementById("projects").value;
+
+document.getElementById("rexperience").innerText =
+document.getElementById("experience").value;
+
+document.getElementById("rcertifications").innerText =
+document.getElementById("certifications").value;
+
+document.getElementById("rachievements").innerText =
+document.getElementById("achievements").value;
+
+document.getElementById("rhobbies").innerText =
+document.getElementById("hobbies").value;
+
+}
+
+</script>
+
+</body>
+</html>
